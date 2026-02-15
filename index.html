@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадьба · Мария & Александр</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf7f2;
+            color: #3a3a3a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ДЕКОР */
+        .floral {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.1"><path d="M50,50 Q70,30 90,50 T130,50 T170,50" stroke="%23d4af37" fill="none" stroke-width="2"/><circle cx="120" cy="120" r="30" stroke="%23d4af37" fill="none" stroke-width="2"/><path d="M40,160 Q80,140 120,170" stroke="%23d4af37" fill="none" stroke-width="2"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ОСНОВНОЙ БЛОК */
+        .card {
+            background: #ffffff;
+            border-radius: 40px 20px 40px 20px;
+            padding: 60px 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.1);
+            border: 1px solid #e0d6c5;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 40px 60px rgba(0,0,0,0.15);
+        }
+
+        /* ЗОЛОТОЙ АКЦЕНТ */
+        .gold {
+            color: #d4af37;
+        }
+
+        .gold-border {
+            border: 2px solid #d4af37;
+        }
+
+        .gold-bg {
+            background: #d4af37;
+            color: white;
+        }
+
+        /* ШАПКА */
+        .hero {
+            text-align: center;
+            position: relative;
+        }
+
+        .names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .names span {
+            color: #d4af37;
+            font-size: 6rem;
+        }
+
+        .date-tag {
+            display: inline-block;
+            background: #d4af37;
+            color: white;
+            padding: 10px 40px;
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            border-radius: 60px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* СЧЁТЧИК */
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            text-align: center;
+            min-width: 100px;
+            background: #faf7f2;
+            padding: 20px;
+            border-radius: 30px;
+            border: 2px solid #d4af37;
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #d4af37;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #7f8c8d;
+        }
+
+        /* РАСПИСАНИЕ */
+        .timeline {
+            margin: 50px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0d6c5;
+        }
+
+        .timeline-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #d4af37;
+            min-width: 120px;
+        }
+
+        .timeline-event {
+            font-size: 1.3rem;
+        }
+
+        /* ГОСТИ 50 ЧЕЛОВЕК */
+        .guests-container {
+            background: #faf7f2;
+            border: 2px solid #d4af37;
+            border-radius: 40px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .guests-grid-50 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 30px;
+            font-size: 1.1rem;
+        }
+
+        .guest-item {
+            padding: 6px 0;
+            border-bottom: 1px dotted #d4af37;
+        }
+
+        .guest-number {
+            color: #d4af37;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        /* ПОДАРКИ ДЕНЬГАМИ */
+        .gift-section {
+            background: linear-gradient(135deg, #ffffff, #faf7f2);
+            border: 3px solid #d4af37;
+            border-radius: 50px;
+            padding: 50px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .gift-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .gift-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .phone-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3a3a3a;
+            letter-spacing: 2px;
+            background: white;
+            padding: 20px;
+            border-radius: 60px;
+            border: 3px dashed #d4af37;
+            margin: 30px 0;
+            font-family: monospace;
+        }
+
+        .bank-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .bank-icon {
+            background: #3a3a3a;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 1rem;
+        }
+
+        /* КОНТАКТЫ */
+        .contacts {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+
+        .contact-btn {
+            background: #ffffff;
+            border: 3px solid #d4af37;
+            color: #3a3a3a;
+            padding: 18px 40px;
+            border-radius: 60px 20px 60px 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .contact-btn:hover {
+            background: #d4af37;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ПОДВАЛ */
+        .footer {
+            text-align: center;
+            padding: 40px 0 0;
+            color: #7f8c8d;
+            border-top: 2px solid #d4af37;
+            margin-top: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* АДАПТАЦИЯ */
+        @media (max-width: 768px) {
+            .names { font-size: 3.5rem; }
+            .names span { font-size: 4rem; }
+            .card { padding: 40px 25px; }
+            .guests-grid-50 { grid-template-columns: 1fr; }
+            .phone-number { font-size: 2rem; }
+            .timeline-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floral"></div>
+
+    <div class="container">
+
+        <!-- ШАПКА -->
+        <div class="card">
+            <div class="hero">
+                <div class="names">
+                    МАРИЯ <span>&</span> АЛЕКСАНДР
+                </div>
+                <div class="date-tag">15 · 08 · 2026</div>
+            </div>
+        </div>
+
+        <!-- СЧЁТЧИК -->
+        <div class="card">
+            <h2 style="font-family: 'Cormorant Garamond'; font-size: 2.5rem; text-align: center; margin-bottom: 30px;">
+                ДО СВАДЬБЫ
+            </h2>
+            <div class="countdown-grid" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">ДНЕЙ</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">ЧАСОВ</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">МИНУТ</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">СЕКУНД</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- РАСПИСАНИЕ -->
+        <div class="card">
+            <h2 style="font-family: 'Cormorant Garamond'; font-size: 2.5rem; margin-bottom: 30px;">
+                ⏳ ПРОГРАММА ДНЯ
+            </h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">15:00</div>
+                    <div class="timeline-event">Сбор гостей · Фуршет</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">16:00</div>
+                    <div class="timeline-event">Церемония в ЗАГСе</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">17:30</div>
+                    <div class="timeline-event">Фотосессия с гостями</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">19:00</div>
+                    <div class="timeline-event">Банкет</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">22:00</div>
+                    <div class="timeline-event">Торт · Танцы</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">00:00</div>
+                    <div class="timeline-event">Фейерверк</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ГОСТИ 50 ЧЕЛОВЕК -->
+        <div class="card">
+            <h2 style="font-family: 'Cormorant Garamond'; font-size: 2.5rem; margin-bottom: 30px;">
+                👥 ГОСТИ (50 ЧЕЛОВЕК)
+            </h2>
+            
+            <div class="guests-container">
+                <div class="guests-grid-50">
+                    <!-- ЛЕВАЯ КОЛОНКА 1-25 -->
+                    <div>
+                        <div class="guest-item"><span class="guest-number">1.</span> Екатерина & Дмитрий</div>
+                        <div class="guest-item"><span class="guest-number">2.</span> Ольга</div>
+                        <div class="guest-item"><span class="guest-number">3.</span> Анна & Сергей</div>
+                        <div class="guest-item"><span class="guest-number">4.</span> Михаил</div>
+                        <div class="guest-item"><span class="guest-number">5.</span> Татьяна</div>
+                        <div class="guest-item"><span class="guest-number">6.</span> Игорь & Наталья</div>
+                        <div class="guest-item"><span class="guest-number">7.</span> Елена</div>
+                        <div class="guest-item"><span class="guest-number">8.</span> Алексей</div>
+                        <div class="guest-item"><span class="guest-number">9.</span> Марина</div>
+                        <div class="guest-item"><span class="guest-number">10.</span> Павел</div>
+                        <div class="guest-item"><span class="guest-number">11.</span> Светлана & Андрей</div>
+                        <div class="guest-item"><span class="guest-number">12.</span> Константин</div>
+                        <div class="guest-item"><span class="guest-number">13.</span> Юлия</div>
+                        <div class="guest-item"><span class="guest-number">14.</span> Виктор & Галина</div>
+                        <div class="guest-item"><span class="guest-number">15.</span> Надежда</div>
+                        <div class="guest-item"><span class="guest-number">16.</span> Роман</div>
+                        <div class="guest-item"><span class="guest-number">17.</span> Ксения</div>
+                        <div class="guest-item"><span class="guest-number">18.</span> Владимир & Елена</div>
+                        <div class="guest-item"><span class="guest-number">19.</span> Анастасия</div>
+                        <div class="guest-item"><span class="guest-number">20.</span> Денис</div>
+                        <div class="guest-item"><span class="guest-number">21.</span> Ирина & Олег</div>
+                        <div class="guest-item"><span class="guest-number">22.</span> Валентина</div>
+                        <div class="guest-item"><span class="guest-number">23.</span> Евгений</div>
+                        <div class="guest-item"><span class="guest-number">24.</span> Людмила & Николай</div>
+                        <div class="guest-item"><span class="guest-number">25.</span> Вероника</div>
+                    </div>
+                    
+                    <!-- ПРАВАЯ КОЛОНКА 26-50 -->
+                    <div>
+                        <div class="guest-item"><span class="guest-number">26.</span> Артём</div>
+                        <div class="guest-item"><span class="guest-number">27.</span> Полина</div>
+                        <div class="guest-item"><span class="guest-number">28.</span> Григорий & Алла</div>
+                        <div class="guest-item"><span class="guest-number">29.</span> Диана</div>
+                        <div class="guest-item"><span class="guest-number">30.</span> Станислав</div>
+                        <div class="guest-item"><span class="guest-number">31.</span> Маргарита & Фёдор</div>
+                        <div class="guest-item"><span class="guest-number">32.</span> Тамара</div>
+                        <div class="guest-item"><span class="guest-number">33.</span> Борис</div>
+                        <div class="guest-item"><span class="guest-number">34.</span> Зоя & Геннадий</div>
+                        <div class="guest-item"><span class="guest-number">35.</span> Алёна</div>
+                        <div class="guest-item"><span class="guest-number">36.</span> Вадим</div>
+                        <div class="guest-item"><span class="guest-number">37.</span> Лидия</div>
+                        <div class="guest-item"><span class="guest-number">38.</span> Руслан & Оксана</div>
+                        <div class="guest-item"><span class="guest-number">39.</span> Карина</div>
+                        <div class="guest-item"><span class="guest-number">40.</span> Тимур</div>
+                        <div class="guest-item"><span class="guest-number">41.</span> Эльвира & Марат</div>
+                        <div class="guest-item"><span class="guest-number">42.</span> Лариса</div>
+                        <div class="guest-item"><span class="guest-number">43.</span> Аркадий</div>
+                        <div class="guest-item"><span class="guest-number">44.</span> Регина & Эдуард</div>
+                        <div class="guest-item"><span class="guest-number">45.</span> Жанна</div>
+                        <div class="guest-item"><span class="guest-number">46.</span> Леонид</div>
+                        <div class="guest-item"><span class="guest-number">47.</span> Анжелика</div>
+                        <div class="guest-item"><span class="guest-number">48.</span> Семён & Эмма</div>
+                        <div class="guest-item"><span class="guest-number">49.</span> Виолетта</div>
+                        <div class="guest-item"><span class="guest-number">50.</span> Давид</div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 30px; color: #d4af37; font-style: italic;">
+                    ✦ Ждём каждого! ✦
+                </p>
+            </div>
+        </div>
+
+        <!-- ПОДАРКИ ДЕНЬГАМИ -->
+        <div class="card">
+            <div class="gift-section">
+                <div class="gift-icon">💝</div>
+                <div class="gift-title">Лучший подарок — в конверте</div>
+                
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                    Если хотите порадовать нас финансово —<br>
+                    вот самый простой «бабушкин способ»
+                </p>
+                
+                <div class="phone-number">
+                    +7 999 123-45-67
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 40px; margin: 20px 0;">
+                    <div>
+                        <div style="font-size: 2rem;">👰‍♀️</div>
+                        <div style="font-weight: 600;">Мария</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem;">🤵‍♂️</div>
+                        <div style="font-weight: 600;">Александр</div>
+                    </div>
+                </div>
+                
+                <div class="bank-icons">
+                    <span class="bank-icon">Сбер</span>
+                    <span class="bank-icon">Т-Банк</span>
+                    <span class="bank-icon">Альфа</span>
+                </div>
+                
+                <p style="margin-top: 30px; font-size: 0.95rem; color: #7f8c8d;">
+                    📱 Мобильный банк → Перевод по номеру → «На свадьбу»
+                </p>
+                
+                <p style="margin-top: 20px; color: #d4af37; font-style: italic;">
+                    Спасибо, что хотите порадовать нас!
+                </p>
+            </div>
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="card">
+            <h2 style="font-family: 'Cormorant Garamond'; font-size: 2.5rem; margin-bottom: 30px; text-align: center;">
+                📲 ПОДТВЕРДИТЕ
+            </h2>
+            <div class="contacts">
+                <a href="#" class="contact-btn" target="_blank">✈️ Telegram</a>
+                <a href="#" class="contact-btn" target="_blank">📱 WhatsApp</a>
+                <a href="#" class="contact-btn" target="_blank">💬 MAX</a>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #7f8c8d;">
+                Координатор: +7 999 XXX-XX-XX · Елена
+            </p>
+        </div>
+
+        <!-- ПОДВАЛ -->
+        <div class="footer">
+            #МАРИЯИСАША · 15.08.2026 · ЖДЁМ
+        </div>
+
+    </div>
+
+    <script>
+        // СЧЁТЧИК ДО СВАДЬБЫ
+        function updateCountdown() {
+            const eventDate = new Date('August 15, 2026 16:00:00 GMT+09:00');
+            const now = new Date();
+            const diff = eventDate - now;
+            
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
